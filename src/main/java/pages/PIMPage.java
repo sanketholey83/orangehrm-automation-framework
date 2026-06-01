@@ -1,9 +1,13 @@
 package pages;
 
+import java.time.Duration;
+
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 import utils.waitUtils;
 
@@ -59,8 +63,12 @@ public class PIMPage {
 	
 	public void SaveEmpDetails()
 	{
-		wait.waitForElementVisible(SAVEBtn);
-		SAVEBtn.click();
+	    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
+
+	    WebElement saveButton = wait.until(
+	        ExpectedConditions.elementToBeClickable(SAVEBtn));
+
+	    saveButton.click();
 	}
 	
 	public boolean isPersonalDetailsTextDisplayed()

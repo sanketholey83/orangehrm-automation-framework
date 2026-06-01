@@ -22,5 +22,11 @@ public class waitUtils {
 	{
 		wait.until(ExpectedConditions.visibilityOf(element));
 	}
+	
+	public void waitForElementClickable(WebElement element)
+	{
+	    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
+	    wait.until(ExpectedConditions.elementToBeClickable(element));
+	}
 
 }

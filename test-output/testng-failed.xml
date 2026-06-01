@@ -3,13 +3,13 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="tests.LoginTest">
+      <class name="tests.EmployeeTest">
         <methods>
+          <include name="AddEmployeeTest"/>
           <include name="tearDown"/>
-          <include name="LoginPageScenario"/>
           <include name="initialization"/>
         </methods>
-      </class> <!-- tests.LoginTest -->
+      </class> <!-- tests.EmployeeTest -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->
