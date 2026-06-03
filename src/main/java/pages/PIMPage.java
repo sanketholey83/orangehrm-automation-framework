@@ -2,6 +2,7 @@ package pages;
 
 import java.time.Duration;
 
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -61,14 +62,22 @@ public class PIMPage {
 		LASTName.sendKeys(lastname);
 	}
 	
-	public void SaveEmpDetails()
+	public void SaveEmpDetails() throws Exception
 	{
-	    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
+	/*    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
 
 	    WebElement saveButton = wait.until(
 	        ExpectedConditions.elementToBeClickable(SAVEBtn));
 
-	    saveButton.click();
+	    saveButton.click(); */
+		
+		wait.waitForElementClickable(SAVEBtn);
+
+		Thread.sleep(2000);
+
+		JavascriptExecutor js = (JavascriptExecutor) driver;
+		js.executeScript("arguments[0].click();", SAVEBtn);
+		
 	}
 	
 	public boolean isPersonalDetailsTextDisplayed()

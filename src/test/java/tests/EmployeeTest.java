@@ -11,7 +11,7 @@ public class EmployeeTest extends BaseTest {
 	
 	
 	@Test
-	public void AddEmployeeTest()
+	public void AddEmployeeTest() throws Exception
 	{
 		//Login
 		
